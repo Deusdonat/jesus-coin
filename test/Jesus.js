@@ -15,19 +15,19 @@ describe("Jesus", () => {
   beforeEach(async () => {
     [owner, pair, a, b] = await ethers.getSigners();
     jesus = await ethers.deployContract("Jesus");
-    await jesus.transfer(pair.address, E(1_000_000)); // simula la liquidità
+    await jesus.transfer(pair.address, E(1_000_000)); // simulates liquidity
     await jesus.setPair(pair.address);
   });
 
-  it("supply fissa 777.777.777", async () => {
+  it("fixed supply 777,777,777", async () => {
     expect(await jesus.totalSupply()).to.equal(E(777_777_777));
   });
 
-  it("acquisto minimo 7", async () => {
+  it("minimum buy 7", async () => {
     await expect(jesus.connect(pair).transfer(a.address, E(6))).to.be.revertedWithCustomError(jesus, "BuyTooSmall");
   });
 
-  it("3 JESUS vanno a chi ha comprato prima", async () => {
+  it("3 JESUS go to the previous buyer", async () => {
     await jesus.connect(pair).transfer(a.address, E(100));
     expect(await jesus.balanceOf(a.address)).to.equal(E(100));
     await jesus.connect(pair).transfer(b.address, E(100));
@@ -35,13 +35,13 @@ describe("Jesus", () => {
     expect(await jesus.balanceOf(a.address)).to.equal(E(103));
   });
 
-  it("vendita bloccata fuori dalle Ore Sacre", async () => {
+  it("sell blocked outside the Holy Hours", async () => {
     await jesus.connect(pair).transfer(a.address, E(100));
     await setTimeOfDay(5 * 3600);
     await expect(jesus.connect(a).transfer(pair.address, E(10))).to.be.revertedWithCustomError(jesus, "OutsideHolyHours");
   });
 
-  it("vendita permessa alle 03:00 e 07:06, non alle 07:07", async () => {
+  it("sell allowed at 03:00 and 07:06, not at 07:07", async () => {
     await jesus.connect(pair).transfer(a.address, E(100));
     await setTimeOfDay(3 * 3600);
     await jesus.connect(a).transfer(pair.address, E(10));
@@ -51,7 +51,7 @@ describe("Jesus", () => {
     await expect(jesus.connect(a).transfer(pair.address, E(10))).to.be.revertedWithCustomError(jesus, "OutsideHolyHours");
   });
 
-  it("trasferimenti tra wallet sempre liberi", async () => {
+  it("wallet-to-wallet transfers always free", async () => {
     await jesus.connect(pair).transfer(a.address, E(100));
     await setTimeOfDay(5 * 3600);
     await jesus.connect(a).transfer(b.address, E(1));
