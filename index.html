@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JESUS — Compra. Condividi. Amen.</title>
+<title>JESUS — Catch. Share. Give.</title>
+<meta name="description" content="JESUS meme coin. Catch. Share. Give.">
 <style>
   body{margin:0;background:#f4ead6;color:#2b1d12;font:18px/1.6 Georgia,serif;text-align:center}
   main{max-width:720px;margin:auto;padding:32px 20px}
@@ -14,37 +15,39 @@
   .box h2{margin-top:0;text-align:center}
   #clock{font-size:36px;font-weight:bold;color:#8b1e1e;text-align:center}
   small{color:#6b5a48}
+  a{color:#8b1e1e}
 </style>
 </head>
 <body>
 <main>
   <h1>JESUS</h1>
-  <p class="tag">Compra. Condividi. Amen.</p>
-  <img src="carta-jesus.webp" alt="Carta JESUS con i numeri 3 e 7">
+  <p class="tag">Catch. Share. Give.</p>
+  <img src="carta-jesus.webp" alt="JESUS card with the numbers 3 and 7">
 
   <div class="box">
-    <h2>Le Ore Sacre</h2>
+    <h2>The Holy Hours</h2>
     <p id="status" style="text-align:center"></p>
     <div id="clock">--:--:--</div>
-    <p style="text-align:center"><small>Si vende dalle 03:00 alle 03:07 e dalle 07:00 alle 07:07 UTC</small></p>
+    <p style="text-align:center"><small>The faithful sell only from 03:00 to 03:07 and from 07:00 to 07:07 UTC</small></p>
   </div>
 
   <div class="box">
-    <h2>I tre comandamenti</h2>
-    <p><b>1. La Creazione.</b> Il 7 e il 3 guidano ogni scelta. Nessuno può creare altri JESUS.</p>
-    <p><b>2. Ama il prossimo.</b> A ogni acquisto regala almeno 3 JESUS a un fratello.</p>
-    <p><b>3. Le Ore Sacre.</b> Il fedele vende solo nelle due finestre qui sopra.</p>
-    <p><small>Su pump.fun queste sono regole della community, non imposte dal contratto.</small></p>
+    <h2>The three commandments</h2>
+    <p><b>1. Creation.</b> Guided by 3 and 7. No one can create more JESUS.</p>
+    <p><b>2. Love thy neighbour.</b> Every time you catch JESUS, give at least 3 to a brother.</p>
+    <p><b>3. The Holy Hours.</b> The faithful sell only in the two windows above.</p>
+    <p><small>On pump.fun these are community rules, not enforced by the contract.</small></p>
   </div>
 
   <div class="box">
-    <h2>I rituali della community</h2>
-    <p>4. Le Tre Benedizioni · 5. Il Settimo Sigillo · 6. Il Settimo Giorno · 7. La Confessione: «Padre, ho comprato il massimo».</p>
+    <h2>Community rituals</h2>
+    <p>4. The Three Blessings · 5. The Seventh Seal · 6. The Seventh Day · 7. The Confession: "Father, I aped the max."</p>
   </div>
 
-  <p><small>Contratto: <span id="addr">in arrivo</span></small></p>
-  <p><small>JESUS è un meme coin senza valore intrinseco, solo per divertimento. Non è un investimento.
-  Le regole sono un gioco volontario: nessuno ti impedisce di vendere quando vuoi.</small></p>
+  <p><a href="https://t.me/psychohistory_relay_bot">Telegram</a></p>
+  <p><small>Contract: <span id="addr">coming soon</span></small></p>
+  <p><small>JESUS is a meme coin with no intrinsic value, for fun only. Not an investment.
+  The rules are a voluntary game: nothing stops you from selling whenever you want.</small></p>
 </main>
 <script>
   const W = 7 * 60, starts = [3 * 3600, 7 * 3600];
@@ -52,10 +55,10 @@
     const now = Math.floor(Date.now() / 1000), t = now % 86400;
     const open = starts.find(s => t >= s && t < s + W);
     let target, label;
-    if (open !== undefined) { target = open + W - t; label = "🙏 Le Ore Sacre sono aperte. Chiusura tra:"; }
+    if (open !== undefined) { target = open + W - t; label = "🙏 The Holy Hours are open. Closing in:"; }
     else {
       const next = starts.find(s => s > t) ?? starts[0] + 86400;
-      target = next - t; label = "Prossima apertura tra:";
+      target = next - t; label = "Next opening in:";
     }
     const p = n => String(n).padStart(2, "0");
     document.getElementById("status").textContent = label;

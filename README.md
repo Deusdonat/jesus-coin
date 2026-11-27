@@ -1,37 +1,30 @@
-# ✝️ JESUS — Compra. Condividi. Amen.
+# ✝️ JESUS — Catch. Share. Give.
 
-![JESUS](carta-jesus.webp)
+![JESUS](banner.png)
 
-Meme coin ERC-20 (Ethereum / Base) con regole cabalistiche **scritte nel contratto**, non solo promesse.
+Website: https://deusdonat.github.io/jesus-coin/ · Telegram: https://t.me/psychohistory_relay_bot
 
-## I tre comandamenti (obbligatori, nel codice)
+## The coin on pump.fun
 
-| # | Regola | Come funziona |
-|---|--------|---------------|
-| 1 | **La Creazione** | 777.777.777 JESUS. Nessuna nuova emissione, mai. |
-| 2 | **Ama il prossimo** | Acquisto minimo 7 JESUS. A ogni acquisto, 3 JESUS vanno automaticamente a **chi ha comprato prima di te**. Compri 100, ne ricevi 97. |
-| 3 | **Le Ore Sacre** | Puoi vendere sul DEX solo dalle **03:00 alle 03:07** e dalle **07:00 alle 07:07 UTC**. Fuori da queste finestre la vendita fallisce. |
+JESUS launches on pump.fun. There the rules below are **community rituals**: voluntary, not enforced by the token.
 
-I trasferimenti tra wallet sono sempre liberi.
+1. **Creation** — guided by 3 and 7. No one can create more JESUS.
+2. **Love thy neighbour** — every time you catch JESUS, give at least 3 to a brother.
+3. **The Holy Hours** — the faithful sell only from 03:00 to 03:07 and from 07:00 to 07:07 UTC.
+4. **The Three Blessings** — after three gifts you become *Blessed*.
+5. **The Seventh Seal** — give to seven different wallets.
+6. **The Seventh Day** — every Sunday, the 7 memes of the week.
+7. **The Confession** — "Father, I aped the max."
 
-## Rituali della community (volontari)
+## Experimental contract (not used on pump.fun)
 
-4. **Le Tre Benedizioni** — dopo tre regali diventi *Benedetto*.
-5. **Il Settimo Sigillo** — regala a sette wallet diversi.
-6. **Il Settimo Giorno** — ogni domenica i 7 meme della settimana.
-7. **La Confessione** — «Padre, ho comprato il massimo».
-
-## ⚠️ Avvertenze
-
-- JESUS è un meme coin **senza valore intrinseco**, solo per divertimento. Non è un investimento.
-- Per la regola 3 **puoi vendere solo 14 minuti al giorno**. Gli scanner lo segnaleranno come "honeypot": è voluto e dichiarato.
-- Il proprietario è esente dalle regole finché non chiama `renounceOwnership()` (serve per aggiungere liquidità).
-
-## Sviluppo
+[`contracts/Jesus.sol`](contracts/Jesus.sol) is an ERC-20 prototype (Ethereum / Base) where rules 1–3 are **enforced in code**: 777,777,777 supply, minimum buy of 7 with 3 JESUS gifted to the previous buyer, and DEX sells only during the Holy Hours. Scanners would flag it as a honeypot. It is not deployed.
 
 ```bash
 npm install
 npx hardhat test
 ```
 
-Contratto: [`contracts/Jesus.sol`](contracts/Jesus.sol) · Licenza MIT
+## ⚠️ Disclaimer
+
+JESUS is a meme coin with no intrinsic value, for fun only. Not an investment.
