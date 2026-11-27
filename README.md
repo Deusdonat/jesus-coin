@@ -4,9 +4,15 @@
 
 Website: https://deusdonat.github.io/jesus-coin/ · Telegram: https://t.me/psychohistory_relay_bot
 
+**Buy on pump.fun:** https://pump.fun/coin/3xmgF6Nk29mtafZjk6nzeAQa1CArpq4Wp1KrQe36pump
+
+Contract (Solana): `3xmgF6Nk29mtafZjk6nzeAQa1CArpq4Wp1KrQe36pump`
+
+Also by the same creator: [TRAIN — Go. Don't stop.](https://deusdonat.github.io/train-coin/)
+
 ## The coin on pump.fun
 
-JESUS launches on pump.fun. There the rules below are **community rituals**: voluntary, not enforced by the token.
+JESUS is live on pump.fun. There the rules below are **community rituals**: voluntary, not enforced by the token.
 
 1. **Creation** — guided by 3 and 7. No one can create more JESUS.
 2. **Love thy neighbour** — every time you catch JESUS, give at least 3 to a brother.
