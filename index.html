@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JESUS — Compra. Condividi. Amen.</title>
+<style>
+  body{margin:0;background:#f4ead6;color:#2b1d12;font:18px/1.6 Georgia,serif;text-align:center}
+  main{max-width:720px;margin:auto;padding:32px 20px}
+  h1{font-size:64px;letter-spacing:6px;margin:0}
+  img{width:260px;max-width:70%;border-radius:12px;box-shadow:0 8px 30px #0003}
+  .tag{font-style:italic;font-size:22px;color:#8a5a14}
+  .box{background:#fffaf0;border:2px solid #b8892f;border-radius:12px;padding:20px;margin:24px 0;text-align:left}
+  .box h2{margin-top:0;text-align:center}
+  #clock{font-size:36px;font-weight:bold;color:#8b1e1e;text-align:center}
+  small{color:#6b5a48}
+</style>
+</head>
+<body>
+<main>
+  <h1>JESUS</h1>
+  <p class="tag">Compra. Condividi. Amen.</p>
+  <img src="carta-jesus.webp" alt="Carta JESUS con i numeri 3 e 7">
+
+  <div class="box">
+    <h2>Le Ore Sacre</h2>
+    <p id="status" style="text-align:center"></p>
+    <div id="clock">--:--:--</div>
+    <p style="text-align:center"><small>Si vende dalle 03:00 alle 03:07 e dalle 07:00 alle 07:07 UTC</small></p>
+  </div>
+
+  <div class="box">
+    <h2>I tre comandamenti</h2>
+    <p><b>1. La Creazione.</b> 777.777.777 JESUS, nessuno può crearne altri.</p>
+    <p><b>2. Ama il prossimo.</b> Acquisto minimo 7 JESUS. A ogni acquisto 3 JESUS vanno a chi ha comprato prima di te.</p>
+    <p><b>3. Le Ore Sacre.</b> Puoi vendere solo 14 minuti al giorno, nelle due finestre qui sopra.</p>
+    <p><small>Regole scritte nel contratto, non solo promesse.</small></p>
+  </div>
+
+  <div class="box">
+    <h2>I rituali della community</h2>
+    <p>4. Le Tre Benedizioni · 5. Il Settimo Sigillo · 6. Il Settimo Giorno · 7. La Confessione: «Padre, ho comprato il massimo».</p>
+  </div>
+
+  <p><small>Contratto: <span id="addr">in arrivo</span></small></p>
+  <p><small>JESUS è un meme coin senza valore intrinseco, solo per divertimento. Non è un investimento.
+  Gli scanner lo segnalano come "honeypot" perché la vendita è limitata: è voluto e dichiarato.</small></p>
+</main>
+<script>
+  const W = 7 * 60, starts = [3 * 3600, 7 * 3600];
+  function tick() {
+    const now = Math.floor(Date.now() / 1000), t = now % 86400;
+    const open = starts.find(s => t >= s && t < s + W);
+    let target, label;
+    if (open !== undefined) { target = open + W - t; label = "🙏 Le Ore Sacre sono aperte. Chiusura tra:"; }
+    else {
+      const next = starts.find(s => s > t) ?? starts[0] + 86400;
+      target = next - t; label = "Prossima apertura tra:";
+    }
+    const p = n => String(n).padStart(2, "0");
+    document.getElementById("status").textContent = label;
+    document.getElementById("clock").textContent =
+      p(Math.floor(target / 3600)) + ":" + p(Math.floor(target % 3600 / 60)) + ":" + p(target % 60);
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
