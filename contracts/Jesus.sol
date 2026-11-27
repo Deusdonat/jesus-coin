@@ -4,11 +4,11 @@ pragma solidity ^0.8.24;
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
-/// @title JESUS — Compra. Condividi. Amen.
-/// @notice Regole applicate dal contratto sugli scambi con la coppia DEX (`pair`):
-///  1. La Creazione: 777.777.777 token, nessuna nuova emissione.
-///  2. Ama il prossimo: acquisto minimo 7 JESUS; 3 JESUS di ogni acquisto vanno a chi ha comprato prima.
-///  3. Le Ore Sacre: si vende alla coppia solo 03:00-03:07 e 07:00-07:07 UTC.
+/// @title JESUS — Catch. Share. Give.
+/// @notice Rules enforced on trades with the DEX pair (`pair`):
+///  1. Creation: 777,777,777 tokens, no new minting.
+///  2. Love thy neighbour: minimum buy 7 JESUS; 3 JESUS of every buy go to the previous buyer.
+///  3. The Holy Hours: selling to the pair only 03:00-03:07 and 07:00-07:07 UTC.
 contract Jesus is ERC20, Ownable {
     uint256 public constant MIN_BUY = 7 ether;
     uint256 public constant GIFT = 3 ether;
@@ -26,7 +26,7 @@ contract Jesus is ERC20, Ownable {
         _mint(msg.sender, 777_777_777 ether);
     }
 
-    /// @notice Imposta una sola volta la coppia DEX (es. JESUS/WETH su Uniswap V2).
+    /// @notice Sets the DEX pair once (e.g. JESUS/WETH on Uniswap V2).
     function setPair(address pair_) external onlyOwner {
         require(pair == address(0) && pair_ != address(0), "pair already set");
         pair = pair_;
